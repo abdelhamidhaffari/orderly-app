@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Orderly SaaS - Your Business Cloud</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .glass { background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(10px); }
+    </style>
+</head>
+<body class="bg-slate-50 font-sans text-slate-900 min-h-screen">
+
+    <div id="authSection" class="min-h-screen flex items-center justify-center p-4">
+        <div class="bg-white p-8 rounded-3xl shadow-2xl w-full max-w-md border border-slate-100">
+            <div class="text-center mb-8">
+                <h1 class="text-4xl font-black text-blue-600 tracking-tighter mb-2">ORDERLY.</h1>
+                <p class="text-slate-400 font-medium">Gérez vos commandes en un clic 🚀</p>
+            </div>
+            
+            <div class="space-y-4">
+                <div>
+                    <label class="text-xs font-bold text-slate-500 uppercase ml-1">Email</label>
+                    <input type="email" id="authEmail" class="w-full border-slate-200 border p-3 rounded-xl focus:ring-2 focus:ring-blue-500 outline-none transition" placeholder="votre@email.com">
+                </div>
+                <div>
+                    <label class="text-xs font-bold text-slate-500 uppercase ml-1">Mot de passe</label>
+                    <input type="password" id="authPassword" class="w-full border-slate-200 border p-3 rounded-xl focus:ring-2 focus:ring-blue-500 outline-none transition" placeholder="••••••••">
+                </div>
+                <button id="btnLogin" class="w-full bg-blue-600 text-white font-bold py-3.5 rounded-xl hover:bg-blue-700 shadow-lg shadow-blue-200 transition-all active:scale-95">Se connecter</button>
+                <div class="relative py-2">
+                    <div class="absolute inset-0 flex items-center"><div class="w-full border-t border-slate-100"></div></div>
+                    <div class="relative flex justify-center text-xs uppercase"><span class="bg-white px-2 text-slate-400 font-bold">Ou bien</span></div>
+                </div>
+                <button id="btnSignup" class="w-full bg-white border-2 border-slate-100 text-slate-600 font-bold py-3 rounded-xl hover:bg-slate-50 transition">Créer un compte</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="dashboardSection" class="hidden">
+        <nav class="glass border-b p-4 sticky top-0 z-50">
+            <div class="max-w-6xl mx-auto flex justify-between items-center">
+                <h1 class="text-2xl font-black text-blue-600 tracking-tighter">ORDERLY.</h1>
+                <div class="flex items-center gap-4">
+                    <div class="hidden md:block text-right">
+                        <p id="userEmailDisplay" class="text-xs font-bold text-slate-700"></p>
+                        <p class="text-[10px] text-green-500 font-bold uppercase tracking-widest">Compte Actif</p>
+                    </div>
+                    <button id="btnLogout" class="bg-slate-100 text-slate-500 h-10 w-10 rounded-full hover:bg-red-50 hover:text-red-500 transition flex items-center justify-center">
+                        <i class="fa-solid fa-right-from-bracket"></i>
+                    </button>
+                </div>
+            </div>
+        </nav>
+
+        <div class="max-w-6xl mx-auto p-4 lg:p-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
+                    <p class="text-xs font-bold text-slate-400 uppercase mb-1">Total Ventes</p>
+                    <h2 id="statSales" class="text-2xl font-black text-green-600">0 DH</h2>
+                </div>
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
+                    <p class="text-xs font-bold text-slate-400 uppercase mb-1">Commandes</p>
+                    <h2 id="statCount" class="text-2xl font-black text-blue-600">0</h2>
+                </div>
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
+                    <p class="text-xs font-bold text-slate-400 uppercase mb-1">En attente</p>
+                    <h2 id="statPending" class="text-2xl font-black text-amber-500">0</h2>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <div class="lg:col-span-1">
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 sticky top-24">
+                        <h2 class="text-lg font-bold mb-6 flex items-center gap-2">
+                            <i class="fa-solid fa-circle-plus text-blue-600"></i> Nouvelle Commande
+                        </h2>
+                        <form id="orderForm" class="space-y-4">
+                            <input type="text" id="custName" class="w-full border-slate-100 border bg-slate-50 p-3 rounded-xl outline-blue-500" placeholder="Nom du client" required>
+                            <input type="text" id="custPhone" class="w-full border-slate-100 border bg-slate-50 p-3 rounded-xl outline-blue-500" placeholder="WhatsApp (ex: 2126...)" required>
+                            <input type="text" id="product" class="w-full border-slate-100 border bg-slate-50 p-3 rounded-xl outline-blue-500" placeholder="Produit" required>
+                            <input type="number" id="price" class="w-full border-slate-100 border bg-slate-50 p-3 rounded-xl outline-blue-500" placeholder="Prix (DH)" required>
+                            <button type="submit" class="w-full bg-blue-600 text-white font-bold py-4 rounded-xl hover:bg-blue-700 shadow-lg shadow-blue-100 transition-all">
+                                Enregistrer la commande
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-2">
+                    <div class="flex justify-between items-center mb-6">
+                        <h2 class="text-xl font-black italic text-slate-800 tracking-tight">Flux de commandes</h2>
+                    </div>
+                    <div id="ordersContainer" class="space-y-4">
+                        <div class="text-center py-20 bg-white rounded-3xl border-2 border-dashed border-slate-200">
+                            <p class="text-slate-400">Chargement des données...</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+        import { getFirestore, collection, addDoc, onSnapshot, query, where, doc, updateDoc, deleteDoc, orderBy } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+        import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+
+        // CONFIG DIALK
+        const firebaseConfig = {
+            apiKey: "AIzaSyCAGebskrveIdBYnZJcv391TEudMoQwpZs",
+            authDomain: "orderlysaas-dab6e.firebaseapp.com",
+            projectId: "orderlysaas-dab6e",
+            storageBucket: "orderlysaas-dab6e.firebasestorage.app",
+            messagingSenderId: "1095401991366",
+            appId: "1:1095401991366:web:397f29feb692af2b827bc7",
+            measurementId: "G-6GNWQRGE1H"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+        const auth = getAuth(app);
+
+        // --- Auth Listeners ---
+        onAuthStateChanged(auth, (user) => {
+            if (user) {
+                document.getElementById('authSection').classList.add('hidden');
+                document.getElementById('dashboardSection').classList.remove('hidden');
+                document.getElementById('userEmailDisplay').innerText = user.email;
+                initApp(user.uid);
+            } else {
+                document.getElementById('authSection').classList.remove('hidden');
+                document.getElementById('dashboardSection').classList.add('hidden');
+            }
+        });
+
+        // --- UI Interactions ---
+        document.getElementById('btnLogin').onclick = () => {
+            const email = document.getElementById('authEmail').value;
+            const pass = document.getElementById('authPassword').value;
+            signInWithEmailAndPassword(auth, email, pass).catch(e => alert("Erreur: " + e.message));
+        };
+
+        document.getElementById('btnSignup').onclick = () => {
+            const email = document.getElementById('authEmail').value;
+            const pass = document.getElementById('authPassword').value;
+            createUserWithEmailAndPassword(auth, email, pass).then(() => alert("Compte créé!")).catch(e => alert("Erreur: " + e.message));
+        };
+
+        document.getElementById('btnLogout').onclick = () => signOut(auth);
+
+        // --- Data Logic ---
+        function initApp(uid) {
+            const q = query(collection(db, "orders"), where("userId", "==", uid), orderBy("createdAt", "desc"));
+            
+            onSnapshot(q, (snapshot) => {
+                const container = document.getElementById('ordersContainer');
+                container.innerHTML = '';
+                
+                let totalVentes = 0;
+                let totalCount = 0;
+                let pendingCount = 0;
+
+                if (snapshot.empty) {
+                    container.innerHTML = `<div class="text-center py-20 bg-white rounded-3xl border-2 border-dashed border-slate-200 text-slate-400">Aucune commande pour le moment</div>`;
+                }
+
+                snapshot.forEach((docSnap) => {
+                    const order = docSnap.data();
+                    const id = docSnap.id;
+                    totalCount++;
+                    totalVentes += Number(order.price);
+                    if(order.status === 'pending') pendingCount++;
+
+                    const statusClass = order.status === 'delivered' ? 'bg-green-100 text-green-700' : 'bg-amber-100 text-amber-700';
+                    const waLink = `https://wa.me/${order.phone}?text=Bonjour ${encodeURIComponent(order.name)}, c'est à propos de votre commande de ${encodeURIComponent(order.product)}.`;
+
+                    const card = document.createElement('div');
+                    card.className = "bg-white p-5 rounded-2xl shadow-sm border border-slate-100 flex flex-col md:flex-row justify-between items-start md:items-center gap-4 hover:shadow-md transition-all";
+                    card.innerHTML = `
+                        <div class="flex-1">
+                            <span class="text-[10px] font-black uppercase tracking-widest px-2 py-0.5 rounded-md ${statusClass}">${order.status}</span>
+                            <h3 class="font-bold text-lg mt-1">${order.name}</h3>
+                            <p class="text-slate-500 text-sm font-medium">${order.product} — <span class="text-blue-600 font-bold">${order.price} DH</span></p>
+                        </div>
+                        <div class="flex items-center gap-2 w-full md:w-auto">
+                            <a href="${waLink}" target="_blank" class="flex-1 text-center bg-green-500 text-white p-2.5 rounded-xl hover:bg-green-600 transition"><i class="fa-brands fa-whatsapp text-lg"></i></a>
+                            <select onchange="window.updateStatus('${id}', this.value)" class="flex-1 bg-slate-50 border-none p-2.5 rounded-xl text-sm font-bold outline-none">
+                                <option value="pending" ${order.status === 'pending' ? 'selected' : ''}>En attente</option>
+                                <option value="delivered" ${order.status === 'delivered' ? 'selected' : ''}>Livré</option>
+                            </select>
+                            <button onclick="window.deleteOrder('${id}')" class="p-2.5 text-slate-300 hover:text-red-500 transition"><i class="fa-solid fa-trash"></i></button>
+                        </div>
+                    `;
+                    container.appendChild(card);
+                });
+
+                // Update Stats
+                document.getElementById('statSales').innerText = totalVentes + ' DH';
+                document.getElementById('statCount').innerText = totalCount;
+                document.getElementById('statPending').innerText = pendingCount;
+            });
+        }
+
+        // Action Functions
+        document.getElementById('orderForm').onsubmit = async (e) => {
+            e.preventDefault();
+            const user = auth.currentUser;
+            try {
+                await addDoc(collection(db, "orders"), {
+                    name: document.getElementById('custName').value,
+                    phone: document.getElementById('custPhone').value.replace(/\s/g, ''),
+                    product: document.getElementById('product').value,
+                    price: document.getElementById('price').value,
+                    status: 'pending',
+                    userId: user.uid,
+                    createdAt: new Date()
+                });
+                document.getElementById('orderForm').reset();
+            } catch(err) { alert("Erreur: " + err.message); }
+        };
+
+        window.updateStatus = async (id, newStatus) => {
+            await updateDoc(doc(db, "orders", id), { status: newStatus });
+        };
+
+        window.deleteOrder = async (id) => {
+            if(confirm('Supprimer définitivement?')) await deleteDoc(doc(db, "orders", id));
+        };
+    </script>
+</body>
+</html>
